@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RoleRadar — Fresh auditions, one place</title>
+  <meta name="description" content="Fresh acting auditions for Hindi and Telugu serials, OTT, verticals and films in Mumbai and Hyderabad. Active casting calls only, with smart briefs and official application links.">
+  <meta name="theme-color" content="#171513">
+  <meta name="color-scheme" content="light">
+  <meta property="og:title" content="RoleRadar — Fresh auditions, one place">
+  <meta property="og:description" content="Active casting calls for actors in Mumbai and Hyderabad. Filter by city, language and gender, read a quick brief, then apply on the official listing.">
+  <meta property="og:type" content="website">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg">
+  <link rel="apple-touch-icon" href="/icons/icon-192.svg">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/config.js"></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#results">Skip to roles</a>
+
+  <div id="offline-banner" class="banner" role="status" hidden>You are offline — showing the roles saved on this device.</div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/" aria-label="RoleRadar home">
+        <svg class="brand-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <rect width="64" height="64" rx="15" fill="#171513"/>
+          <circle cx="32" cy="32" r="20" fill="none" stroke="#3E352B" stroke-width="3"/>
+          <circle cx="32" cy="32" r="12" fill="none" stroke="#645039" stroke-width="3"/>
+          <path d="M32 32 L46 18" stroke="#F2A93B" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="44" cy="20" r="4.6" fill="#E8552A"/>
+          <circle cx="32" cy="32" r="2.8" fill="#F8EBD2"/>
+        </svg>
+        <span class="brand-word">Role<span class="brand-accent">Radar</span></span>
+      </a>
+      <div class="topbar-actions">
+        <span id="sync-pill" class="sync-pill" data-state="loading">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span id="sync-text">Syncing…</span>
+        </span>
+        <button id="how-btn" class="btn btn-ghost" type="button">How it works</button>
+        <button id="install-btn" class="btn btn-outline" type="button" hidden>Install app</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="kicker">Casting calls · Mumbai &amp; Hyderabad</p>
+          <h1 id="hero-title">Your next role is <em>already rolling.</em></h1>
+          <p class="hero-sub">Fresh acting auditions for Hindi &amp; Telugu serials, OTT, verticals and films — collected from public casting boards in one calm place. Only roles posted in the last 30 days, or still open for a future shoot.</p>
+
+          <form id="search-form" class="search" role="search" autocomplete="off">
+            <label class="sr-only" for="search-input">Search roles in plain language</label>
+            <span class="search-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </span>
+            <input id="search-input" name="q" type="search" enterkeyhint="search" placeholder="Try: Telugu serial Hyderabad female" aria-describedby="search-hint">
+            <button class="btn btn-primary" type="submit">Find roles</button>
+          </form>
+          <p id="search-hint" class="sr-only">Type what you want in plain words. City, language, gender, format and age are understood automatically.</p>
+
+          <div class="search-chips" aria-label="Example searches">
+            <button type="button" class="chip" data-q="Telugu serial Hyderabad female">Telugu serial · Hyderabad · female</button>
+            <button type="button" class="chip" data-q="Hindi vertical Mumbai">Hindi vertical · Mumbai</button>
+            <button type="button" class="chip" data-q="OTT female lead Mumbai">OTT female lead · Mumbai</button>
+            <button type="button" class="chip" data-q="Hindi film male lead Mumbai">Hindi film male lead · Mumbai</button>
+          </div>
+        </div>
+
+        <aside class="hero-stats" aria-label="Live snapshot of listings">
+          <div class="stat">
+            <strong id="stat-active">—</strong>
+            <span>active roles</span>
+          </div>
+          <div class="stat">
+            <strong id="stat-fresh">—</strong>
+            <span>new this week</span>
+          </div>
+          <div class="stat">
+            <strong id="stat-sources">—</strong>
+            <span>official sources</span>
+          </div>
+          <div class="stat stat-wide">
+            <strong id="stat-synced">—</strong>
+            <span>last synced</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="filters" aria-label="Filter roles">
+      <div class="wrap">
+        <div class="filter-row">
+          <div class="filter-group" data-filter="city">
+            <span class="step" aria-hidden="true">1</span>
+            <span class="filter-label" id="label-city">City</span>
+            <div class="seg" role="group" aria-labelledby="label-city" id="city-filter"></div>
+          </div>
+          <div class="filter-group" data-filter="lang">
+            <span class="step" aria-hidden="true">2</span>
+            <span class="filter-label" id="label-lang">Language</span>
+            <div class="seg" role="group" aria-labelledby="label-lang" id="lang-filter"></div>
+          </div>
+          <div class="filter-group" data-filter="gender">
+            <span class="step" aria-hidden="true">3</span>
+            <span class="filter-label" id="label-gender">Gender</span>
+            <div class="seg" role="group" aria-labelledby="label-gender" id="gender-filter"></div>
+          </div>
+        </div>
+
+        <div class="filter-row filter-row-secondary">
+          <div class="filter-group" data-filter="format">
+            <span class="filter-label" id="label-format">Format</span>
+            <div class="seg" role="group" aria-labelledby="label-format" id="format-filter"></div>
+          </div>
+          <div class="filter-group filter-tools">
+            <label class="select-wrap" for="sort-select">
+              <span>Sort</span>
+              <select id="sort-select">
+                <option value="newest">Newest first</option>
+                <option value="closing">Closing soon</option>
+                <option value="match">Best match</option>
+              </select>
+            </label>
+            <button id="saved-toggle" class="pill-toggle" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg>
+              Saved <span id="saved-count" class="count">0</span>
+            </button>
+            <button id="clear-btn" class="btn btn-link" type="button" hidden>Clear all</button>
+          </div>
+        </div>
+
+        <div id="understood" class="understood" hidden aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="results" class="wrap results" aria-live="polite" aria-busy="true">
+      <div class="results-head">
+        <div>
+          <h2 id="results-title">Loading roles…</h2>
+          <p id="results-note" class="results-note">Only active calls: posted within 30 days or closing in the future.</p>
+        </div>
+      </div>
+      <div id="refreshing-note" class="refresh-note" hidden>
+        <span class="spinner" aria-hidden="true"></span>
+        Fetching fresh casting calls right now. This list updates by itself in a few seconds.
+      </div>
+      <div id="cards" class="cards" aria-live="polite"></div>
+      <div id="empty" class="empty" hidden>
+        <div class="empty-art" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="52" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="12"/><path d="M32 32 47 17"/><circle cx="45" cy="19" r="3" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h3 id="empty-title">No roles match these filters</h3>
+        <p id="empty-text">Try a different city or language, or clear the filters to see every active call.</p>
+        <button id="empty-clear" class="btn btn-primary" type="button">Clear filters</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <span class="brand-word brand-word-light">Role<span class="brand-accent">Radar</span></span>
+        <p>One radar for struggling actors. We collect publicly posted casting calls, keep only active ones, and send you straight to the official listing to apply.</p>
+        <p class="footer-safety">RoleRadar is free and never asks for money. Real casting teams never ask actors to pay a registration, audition or security fee.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Where the roles come from</h3>
+        <ul class="footer-sources">
+          <li><a href="https://bollywoodauditionupdates.com/" target="_blank" rel="noopener noreferrer external">Bollywood Audition Updates ↗</a></li>
+          <li><a href="https://www.myrangmanch.in/" target="_blank" rel="noopener noreferrer external">MyRangManch ↗</a></li>
+          <li><a href="https://www.reelon.com/" target="_blank" rel="noopener noreferrer external">reelOn ↗</a></li>
+          <li><a href="https://www.castkro.com/" target="_blank" rel="noopener noreferrer external">Castkro ↗</a></li>
+        </ul>
+        <p class="footer-small">We only link to the original post. We never edit, guarantee or negotiate a casting call.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Good to know</h3>
+        <ul class="footer-links">
+          <li>Only calls posted in the last 30 days, or with a future closing date.</li>
+          <li>“Smart brief” = built automatically from the official post. “AI brief” = written by AI from the same post.</li>
+          <li>Listings can close or change at any time — always check the official listing before applying.</li>
+        </ul>
+        <p class="footer-small">Made for actors in Mumbai and Hyderabad. Lightweight PWA, works offline after the first visit.</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span id="footer-engine">Briefs: built-in smart briefs</span>
+      <span>RoleRadar does not own or host any casting call.</span>
+    </div>
+  </footer>
+
+  <dialog id="role-dialog" class="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-frame" id="sheet-frame">
+      <header class="sheet-head">
+        <div id="sheet-badges" class="sheet-badges"></div>
+        <button class="icon-btn sheet-close" type="button" data-close-dialog aria-label="Close audition details">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="sheet-scroll" id="sheet-body"></div>
+      <footer class="sheet-foot" id="sheet-foot"></footer>
+    </div>
+  </dialog>
+
+  <dialog id="how-dialog" class="sheet sheet-narrow" aria-labelledby="how-title">
+    <div class="sheet-frame">
+      <header class="sheet-head">
+        <div class="sheet-badges"><span class="badge badge-format fmt-vertical">RoleRadar guide</span></div>
+        <button class="icon-btn sheet-close" type="button" data-close-dialog aria-label="Close guide">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <div class="sheet-scroll how-body">
+        <h2 id="how-title">How RoleRadar works</h2>
+        <p class="how-lead">A single, lightweight radar for fresh acting auditions in Mumbai and Hyderabad. No account, no fees, no clutter.</p>
+
+        <h3>1. Where roles come from</h3>
+        <p>We read public casting listings from Bollywood Audition Updates, MyRangManch, reelOn and Castkro. Each role keeps its official link. We do not host application forms, chat with casting teams, or take commission.</p>
+
+        <h3>2. What “active” means</h3>
+        <p>A role stays on RoleRadar only if it was posted within the last 30 days or has a closing date that is still in the future. Once a deadline passes, the call drops off automatically. Older posts with no deadline are hidden.</p>
+
+        <h3>3. Filters and smart search</h3>
+        <p>Pick a city, language, gender and format — or type a sentence like “Telugu serial Hyderabad female”. Roles open to both male and female actors show up under both gender filters. English and other-language calls sit under “Other”.</p>
+
+        <h3>4. Smart brief vs AI brief</h3>
+        <p><strong>Smart brief</strong> is built by simple rules directly from the official post: role, pay, shoot dates and closing date. <strong>AI brief</strong> appears only when an AI model is connected on the server; it rewrites the same facts in plain language and never invents pay or contacts. Both always link to the original post.</p>
+
+        <h3>5. Stay safe while applying</h3>
+        <p>Never pay a registration, audition, security or “guaranteed role” fee. Do not share OTPs, bank details or Aadhaar photos. Check that the casting contact matches the official listing. If a post asks for money or feels wrong, skip it and report it on the source platform.</p>
+
+        <h3>6. Install it like an app</h3>
+        <p>Use your browser’s “Install app” or “Add to Home screen”. RoleRadar caches its pages and the last results, so you can browse on a weak network. Fresh roles sync whenever you are online.</p>
+
+        <div class="callout callout-safety">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>RoleRadar is free for actors. If anyone asks you to pay to use this app or to “confirm” a role found here, it is not from us.</span>
+        </div>
+      </div>
+      <footer class="sheet-foot">
+        <div class="foot-row">
+          <button class="btn btn-primary btn-lg" type="button" data-close-dialog>Back to roles</button>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>
+    <div class="banner">RoleRadar needs JavaScript to filter and summarise casting calls.</div>
+  </noscript>
+</body>
+</html>

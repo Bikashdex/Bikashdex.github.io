@@ -1,0 +1,49 @@
+{
+  "name": "RoleRadar — Fresh auditions, one place",
+  "short_name": "RoleRadar",
+  "description": "Fresh acting auditions in Hindi and Telugu serials, OTT, verticals and films across Mumbai and Hyderabad. Only active casting calls, with smart briefs and official links.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait-primary",
+  "background_color": "#F4EFE6",
+  "theme_color": "#171513",
+  "lang": "en-IN",
+  "categories": ["entertainment", "jobs", "lifestyle"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Mumbai roles",
+      "short_name": "Mumbai",
+      "url": "/?city=mumbai",
+      "icons": [{ "src": "/icons/icon-192.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Hyderabad roles",
+      "short_name": "Hyderabad",
+      "url": "/?city=hyderabad",
+      "icons": [{ "src": "/icons/icon-192.svg", "sizes": "any", "type": "image/svg+xml" }]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="RoleRadar">
+  <rect width="512" height="512" rx="116" fill="#171513"/>
+  <g fill="none" stroke-linecap="round">
+    <circle cx="256" cy="256" r="178" stroke="#352E26" stroke-width="12"/>
+    <circle cx="256" cy="256" r="122" stroke="#4E4031" stroke-width="12"/>
+    <circle cx="256" cy="256" r="66" stroke="#7A5B33" stroke-width="12"/>
+  </g>
+  <path d="M256 256 L384 128" stroke="#F2A93B" stroke-width="24" stroke-linecap="round"/>
+  <path d="M256 256 A 128 128 0 0 1 346 165.5" fill="none" stroke="#E8552A" stroke-width="24" stroke-linecap="round" opacity="0.9"/>
+  <circle cx="352" cy="160" r="26" fill="#E8552A"/>
+  <circle cx="352" cy="160" r="11" fill="#FFE9C9"/>
+  <circle cx="256" cy="256" r="19" fill="#F8EBD2"/>
+</svg>
