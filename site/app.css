@@ -505,6 +505,10 @@ svg {
   gap: 10px;
 }
 
+.hero-stats .stat:last-child {
+  grid-column: 1 / -1;
+}
+
 .stat {
   background: rgba(248, 241, 228, 0.065);
   border: 1px solid rgba(248, 241, 228, 0.13);
@@ -1682,7 +1686,11 @@ dialog.sheet[open] {
   }
 
   .hero-stats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hero-stats .stat:last-child {
+    grid-column: auto;
   }
 
   .stat {
@@ -1791,14 +1799,7 @@ dialog.sheet[open] {
   }
 
   .hero-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .stat-wide {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    align-items: baseline;
-    justify-content: space-between;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .filter-row {

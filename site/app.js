@@ -572,8 +572,6 @@
     els.statFresh.textContent = String(listings.filter((listing) => new Date(listing.postedAt).getTime() >= weekAgo).length);
     const sources = Array.isArray(meta.sources) ? meta.sources : [];
     els.statSources.textContent = String(sources.filter((source) => source.ok !== false && (source.count || 0) > 0).length || sources.length);
-    els.statSynced.textContent = meta.generatedAt ? relativeShort(meta.generatedAt) : '—';
-    els.statSynced.title = meta.generatedAt ? formatDateTime(meta.generatedAt) : '';
     if (els.footerEngine) {
       const engine = meta.summaryEngine || 'Built-in smart briefs';
       const counts = meta.llmCount ? ` · ${meta.llmCount} AI, ${meta.smartCount} smart` : '';
@@ -1303,7 +1301,6 @@
       statActive: $('#stat-active'),
       statFresh: $('#stat-fresh'),
       statSources: $('#stat-sources'),
-      statSynced: $('#stat-synced'),
       searchForm: $('#search-form'),
       searchInput: $('#search-input'),
       cityFilter: $('#city-filter'),
