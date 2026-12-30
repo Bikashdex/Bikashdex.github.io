@@ -1,4 +1,4 @@
-const VERSION = 'roleradar-v6';
+const VERSION = 'roleradar-v7';
 const SHELL = [
   '/',
   '/index.html',
